@@ -19,7 +19,9 @@ a { color: inherit; text-decoration: none; }
 .t span.c, #bar span.c { display: inline-block; }
 
 /* sheet 1 */
-.title { left: 62.1px; top: 247.8px; font: italic 700 230px/0 var(--serif); letter-spacing: -0.04em; z-index: 3; }
+.title { left: 62.1px; top: 247.8px; font: italic 700 230px/0 var(--serif); letter-spacing: -0.04em; z-index: 3;
+  transform-origin: left center; transition: transform .75s ease-in-out; }
+.cover-settled .title { transform: scale(.6); }
 .rule  { position: absolute; left: 82px; top: 295.4px; width: 746.5px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; z-index: 3; }
 .name  { left: 82.5px; top: 378.3px; font: 700 56px/0 var(--serif); z-index: 3; }
 .mail  { left: 435.4px; top: 378.3px; font: 400 30px/0 var(--serif); z-index: 3; }
@@ -40,7 +42,7 @@ a { color: inherit; text-decoration: none; }
 /* sheets 3–5 */
 .cat   { left: 150px; top: 307.2px; font: italic 700 200px/0 var(--serif); letter-spacing: -0.035em; }
 .cat { z-index: 2; }
-#product .cat { top: 347.2px; }
+.work .cat { font-size: 100px; }
 .urban-note { font: italic 400 36px/0 var(--serif); color: var(--code); }
 #about { background: #000; color: #fff; }
 .about-title { left: 150px; }
@@ -61,6 +63,7 @@ a { color: inherit; text-decoration: none; }
 .ph.img { background: var(--ph-img); }
 .ph.on { opacity: 1; transform: none; }
 .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#urban .ph img[src^="assets/covers/zhenhai-2050.jpg"] { object-fit: contain; background: #0b0c0f; }
 .ctitle { font: 700 42px/0 var(--serif); }
 .cbody  { font: 400 24px/0 var(--serif); }
 .hit   { position: absolute; z-index: 3; }
@@ -76,4 +79,4 @@ a { color: inherit; text-decoration: none; }
 #bar .brand:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
 .sec { scroll-margin-top: calc(var(--s) * 64px); }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .ph { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .ph, .title { transition: none; } }

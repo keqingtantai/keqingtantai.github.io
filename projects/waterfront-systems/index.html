@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A comparative GIS study of resilience, sustainability and equity along the Qiantang River in Hangzhou and the Pacific coast in Los Angeles.">
+  <meta name="theme-color" content="#17252c">
+  <title>Waterfront Systems · Keqing Tantai</title>
+  <link rel="stylesheet" href="project.css">
+  <script src="project.js" defer></script>
+</head>
+<body>
+  <header class="running-head">
+    <a class="wordmark" href="#top">Waterfront Systems</a>
+    <span id="current-chapter" aria-hidden="true">Overview</span>
+    <a class="portfolio-link" href="../../index.html?v=20261201-waterfront#urban">Portfolio</a>
+    <div class="progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main id="top">
+    <section class="cover" aria-labelledby="title">
+      <div class="wrap cover-copy">
+        <p class="eyebrow">ABEE4086 · Urban Systems and Techniques</p>
+        <h1 id="title">Waterfront <em>Systems</em></h1>
+        <p class="cover-deck">Hangzhou and Los Angeles through the lens of resilience, sustainability and equity.</p>
+      </div>
+      <div class="wrap photo-pair">
+        <figure><img src="assets/qiantang-river.webp" alt="The Qiantang River and Hangzhou skyline at sunset" width="586" height="401" fetchpriority="high"><figcaption><strong>Hangzhou</strong><span>Qiantang River, China</span></figcaption></figure>
+        <figure><img src="assets/santa-monica.webp" alt="The Santa Monica Pier at sunset on the Los Angeles coast" width="1250" height="859"><figcaption><strong>Los Angeles</strong><span>Pacific coast, United States</span></figcaption></figure>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="chapter-index" aria-label="Project chapters">
+        <a href="#scope">Study scope</a>
+        <a href="#resilience">Resilience</a>
+        <a href="#sustainability">Sustainability</a>
+        <a href="#equity">Equity</a>
+        <a href="#strategies">Strategies</a>
+        <a href="#boards">Exhibition boards</a>
+      </nav>
+
+      <section class="chapter" id="scope" data-chapter="Study scope" aria-labelledby="scope-title">
+        <header class="section-heading">
+          <p class="eyebrow">Study scope</p>
+          <h2 id="scope-title">Two waterfronts, one framework</h2>
+          <p>The Qiantang River runs through a dense urban corridor. The Los Angeles study area spans a broader coastal belt. The team compared where infrastructure and services sit in these two settings, who lives nearby, and where coverage falls short.</p>
+        </header>
+
+        <div class="grid two comparison">
+          <div>
+            <h3>Hangzhou <span>3 km study buffer</span></h3>
+            <figure class="plate">
+              <a href="assets/scope-hangzhou.webp" data-zoom><img src="assets/scope-hangzhou.webp" alt="Terrain and study boundary along both banks of the Qiantang River" loading="lazy" decoding="async" width="924" height="657"></a>
+              <figcaption>Qiantang River study area · Team booklet, printed p. 48.</figcaption>
+            </figure>
+            <p>The river and inland waterways organise the corridor. The study examines connections between both banks, waterfront public space and the surrounding neighbourhoods.</p>
+          </div>
+          <div>
+            <h3>Los Angeles <span>5 km study buffer</span></h3>
+            <figure class="plate">
+              <a href="assets/scope-los-angeles.webp" data-zoom><img src="assets/scope-los-angeles.webp" alt="Terrain and study boundary along the Los Angeles coastline" loading="lazy" decoding="async" width="930" height="657"></a>
+              <figcaption>Pacific coastal study area · Team booklet, printed p. 48.</figcaption>
+            </figure>
+            <p>The broader inland buffer captures the transition from the coastal edge to neighbourhoods and drainage systems behind it, including the Ballona Creek interface.</p>
+          </div>
+        </div>
+
+        <div class="method">
+          <h3>How the team mapped the two corridors</h3>
+          <p>The booklet describes a 20 km longitudinal sample and uses different buffer widths to reflect each waterfront’s urban form. The analysis combines terrain and population rasters with points of interest (POIs) and study-area polygons.</p>
+          <ol class="grid three method-steps">
+            <li><strong>Map facilities and land cover</strong><p>Group flood protection, emergency support, green space and everyday services by function.</p></li>
+            <li><strong>Compare supply with population</strong><p>Overlay service buffers with population. Compare vegetation and land-surface temperature to identify gaps in cooling.</p></li>
+            <li><strong>Locate gaps across systems</strong><p>Read the layers together to find areas where risk, weak ecological connections and limited service coverage coincide.</p></li>
+          </ol>
+          <p class="source-note">The 3 km and 5 km buffers define the study corridors. The 500 m buffers used in several analyses measure proximity to individual facilities. Straight-line coverage gives an indication of spatial reach. Street networks, service capacity and emergency response times need separate assessment. Team booklet, pp. 3–4, 14, 26–27 and 47–49.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="resilience" data-chapter="Resilience" aria-labelledby="resilience-title">
+        <header class="section-heading">
+          <p class="eyebrow">Resilience</p>
+          <h2 id="resilience-title">Who is within reach of flood protection?</h2>
+          <p>The Qiantang’s flood and emergency facilities follow a river network. On the Los Angeles coast, facilities concentrate around Ballona Creek Mouth and Marina del Rey, with more fragmented coverage inland and toward the edges of the study area.</p>
+        </header>
+        <div class="grid two comparison evidence">
+          <div>
+            <h3>Hangzhou</h3>
+            <figure class="plate">
+              <a href="assets/hz-flood-method.webp" data-zoom><img src="assets/hz-flood-method.webp" alt="Hangzhou workflow from flood facilities and population overlays to a coverage map" loading="lazy" decoding="async" width="1800" height="809"></a>
+              <figcaption>Flood defence coverage and risk-screening workflow · Team booklet, p. 4.</figcaption>
+            </figure>
+            <p>Facilities extend along both banks. The booklet identifies local gaps in shelter and flood-control coverage in some high-density and expanding areas.</p>
+          </div>
+          <div>
+            <h3>Los Angeles</h3>
+            <figure class="plate">
+              <a href="assets/la-flood-join.webp" data-zoom><img src="assets/la-flood-join.webp" alt="Map showing the highest resilience buffer overlaps near central Ballona Creek and lower overlaps toward the edges" loading="lazy" decoding="async" width="1800" height="1277"></a>
+              <figcaption>Resilience buffers joined to population tracts · Team booklet, Fig. 3, p. 27.</figcaption>
+            </figure>
+            <p>The spatial join shows the strongest overlaps in the central coastal corridor. The study proposes maintaining this core while strengthening emergency support in underserved southern and inland areas.</p>
+          </div>
+        </div>
+        <div class="grid research">
+          <div>
+            <p class="eyebrow">Comparative analysis · Keqing Tantai</p>
+            <h3>A coastal concentration</h3>
+            <p>The chapter reports 92% coverage at the Los Angeles coastal interface and 18% in the immediately inland sample. Hangzhou’s core reached 85% and its expansion sample reached 45%. These shares describe populations within 500 m of mapped facilities in the four sampled subareas.</p>
+            <figure class="plate">
+              <a href="assets/flood-topology.webp" data-zoom><img src="assets/flood-topology.webp" alt="Scatter plots comparing the distribution of flood defence facilities in the two sites" loading="lazy" decoding="async" width="1800" height="956"></a>
+              <figcaption>Distribution of flood-defence facilities · Keqing Tantai, Fig. 1.</figcaption>
+            </figure>
+          </div>
+          <figure class="plate">
+            <a href="assets/flood-coverage.webp" data-zoom><img src="assets/flood-coverage.webp" alt="Bar chart comparing flood resilience coverage and high-exposure gaps in four subareas" loading="lazy" decoding="async" width="1600" height="1108"></a>
+            <figcaption>Flood-resilience coverage and gaps by subarea · Keqing Tantai, Fig. 2.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter" id="sustainability" data-chapter="Sustainability" aria-labelledby="sustainability-title">
+        <header class="section-heading">
+          <p class="eyebrow">Sustainability</p>
+          <h2 id="sustainability-title">How far does waterfront cooling reach?</h2>
+          <p>Both studies map vegetation and land-surface temperature. Along the Qiantang River, waterfront parks and vegetated banks form cooling areas, with gaps where dense blocks and major roads interrupt connections inland. In Los Angeles, coastal wetlands form a cooling belt, while inland housing and industrial areas have more fragmented green space.</p>
+        </header>
+        <div class="grid two comparison evidence">
+          <div>
+            <h3>Hangzhou</h3>
+            <figure class="plate">
+              <a href="assets/hz-cooling.webp" data-zoom><img src="assets/hz-cooling.webp" alt="Diagram linking Hangzhou vegetation and temperature mapping to cooling and urban heat indicators" loading="lazy" decoding="async" width="1800" height="551"></a>
+              <figcaption>Vegetation, surface temperature and green-space cooling · Team booklet, p. 9.</figcaption>
+            </figure>
+          </div>
+          <div>
+            <h3>Los Angeles</h3>
+            <figure class="plate">
+              <a href="assets/la-surface-temp.webp" data-zoom><img src="assets/la-surface-temp.webp" alt="Los Angeles surface-temperature maps with urban parks, wetlands and other natural areas" loading="lazy" decoding="async" width="1478" height="519"></a>
+              <figcaption>Surface temperature in urban and natural areas · Team booklet, Fig. 3.3, p. 35.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="research-band">
+          <p class="eyebrow">Comparative analysis · Keqing Tantai</p>
+          <h3>Housing, industry and green space</h3>
+          <p>Point-to-point distances in the sampled corridors show a shorter mean distance from housing to greenery in Hangzhou. Housing and industry are closer together in the Los Angeles sample, while industry and greenery are farther apart. These distances describe spatial proximity in the mapped sites.</p>
+          <div class="grid two chart-pair">
+            <figure class="plate">
+              <a href="assets/proximity-hangzhou.webp" data-zoom><img src="assets/proximity-hangzhou.webp" alt="Hangzhou mean distances of 1.2 km, 1.8 km and 2.4 km between the three paired land uses" loading="lazy" decoding="async" width="1335" height="1023"></a>
+              <figcaption>Hangzhou · Housing to greenery: 1.2 km; housing to industry: 1.8 km; industry to greenery: 2.4 km.</figcaption>
+            </figure>
+            <figure class="plate">
+              <a href="assets/proximity-los-angeles.webp" data-zoom><img src="assets/proximity-los-angeles.webp" alt="Los Angeles mean distances of 2.8 km, 0.9 km and 3.2 km between the three paired land uses" loading="lazy" decoding="async" width="1334" height="1023"></a>
+              <figcaption>Los Angeles · Housing to greenery: 2.8 km; housing to industry: 0.9 km; industry to greenery: 3.2 km.</figcaption>
+            </figure>
+          </div>
+          <p class="source-note">Mean Euclidean distances · Keqing Tantai, Fig. 3.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="equity" data-chapter="Equity" aria-labelledby="equity-title">
+        <header class="section-heading">
+          <p class="eyebrow">Equity</p>
+          <h2 id="equity-title">What does it take to reach everyday services?</h2>
+          <p>Schools, healthcare and recreation serve different needs. Mapping them against population shows which neighbourhoods sit outside overlapping catchments. The comparative chapter then examines how travel time changes with straight-line distance.</p>
+        </header>
+        <div class="grid two comparison evidence">
+          <div>
+            <h3>Hangzhou</h3>
+            <figure class="plate">
+              <a href="assets/hz-equity-join.webp" data-zoom><img src="assets/hz-equity-join.webp" alt="Hangzhou population heat map paired with education, health and recreation buffers" loading="lazy" decoding="async" width="1800" height="483"></a>
+              <figcaption>Population and public-service buffers · Team booklet, Fig. 3, p. 14.</figcaption>
+            </figure>
+            <p>Areas around the Qianjiang Century City Olympic precinct have more overlapping catchments. Peripheral communities generally have fewer nearby options in the study’s facility layers.</p>
+          </div>
+          <div>
+            <h3>Los Angeles</h3>
+            <figure class="plate">
+              <a href="assets/la-equity-overlay.webp" data-zoom><img src="assets/la-equity-overlay.webp" alt="Los Angeles coastal population and public-service distribution maps with education, hospital and recreation layers" loading="lazy" decoding="async" width="1800" height="443"></a>
+              <figcaption>Public-service layers and population overlay · Team booklet, p. 41.</figcaption>
+            </figure>
+            <p>Recreation follows the coastal edge and major access routes. Schools and healthcare cluster in central areas, leaving some residential communities with fewer nearby services.</p>
+          </div>
+        </div>
+        <div class="grid research">
+          <div>
+            <p class="eyebrow">Comparative analysis · Keqing Tantai</p>
+            <h3>The illusion of homogeneity</h3>
+            <p>The chapter finds that some facilities appear evenly dispersed across the Los Angeles grid, especially schools. Yet in its scatterplot, time increases more steeply with distance for the Los Angeles sample. Hangzhou’s flatter trend suggests that transit connections can help residents reach clustered services.</p>
+            <p class="source-note">The comparison reflects the chapter’s samples and travel-time model. Different transport modes and times of day can change the result.</p>
+            <figure class="plate">
+              <a href="assets/la-equity-points.webp" data-zoom><img src="assets/la-equity-points.webp" alt="Distribution of equity-related facility points in the Los Angeles study corridor" loading="lazy" decoding="async" width="1685" height="1192"></a>
+              <figcaption>Los Angeles facility distribution · Keqing Tantai, Fig. 4.</figcaption>
+            </figure>
+          </div>
+          <figure class="plate">
+            <a href="assets/travel-time.webp" data-zoom><img src="assets/travel-time.webp" alt="Scatterplot comparing travel time against Euclidean distance with a steeper trend line for Los Angeles" loading="lazy" decoding="async" width="1185" height="885"></a>
+            <figcaption>Travel time versus straight-line distance · Keqing Tantai, Fig. 5.</figcaption>
+          </figure>
+        </div>
+        <div class="grid two comparison evidence">
+          <div>
+            <h3>Hangzhou · Combined accessibility</h3>
+            <figure class="plate">
+              <a href="assets/hangzhou-access.webp" data-zoom><img src="assets/hangzhou-access.webp" alt="Hangzhou combined accessibility map with higher values along much of the river and weaker coverage in some fringe areas" loading="lazy" decoding="async" width="1700" height="1200"></a>
+              <figcaption>Combined spatial accessibility · Keqing Tantai, Fig. 6.</figcaption>
+            </figure>
+            <p>Higher accessibility follows much of the river. Large blocks, discontinuous paths and poorly served fringe areas still create barriers to everyday access.</p>
+          </div>
+          <div>
+            <h3>Los Angeles · Combined accessibility</h3>
+            <figure class="plate">
+              <a href="assets/los-angeles-access.webp" data-zoom><img src="assets/los-angeles-access.webp" alt="Los Angeles combined accessibility map with weaker areas near the ends of the coastal study corridor" loading="lazy" decoding="async" width="1700" height="1206"></a>
+              <figcaption>Combined spatial accessibility · Keqing Tantai, Fig. 7.</figcaption>
+            </figure>
+            <p>Some coastal segments and inland neighbourhoods remain poorly served despite their proximity to the water.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="strategies" data-chapter="Strategies" aria-labelledby="strategies-title">
+        <header class="section-heading">
+          <p class="eyebrow">Strategies</p>
+          <h2 id="strategies-title">From coverage gaps to planning priorities</h2>
+          <p>The team translated the GIS findings into studio proposals. Both plans coordinate flood protection, ecological connections and public services, with priorities specific to each corridor. The <a href="#hangzhou-gaps">Hangzhou systems overlay</a> shows how the team located the gaps that informed its interventions.</p>
+        </header>
+        <div class="grid two comparison strategy-pair">
+          <article>
+            <h3>Hangzhou</h3>
+            <figure class="plate">
+              <a href="assets/hangzhou-vision.webp" data-zoom><img src="assets/hangzhou-vision.webp" alt="Hangzhou masterplan map showing five intervention areas and accompanying illustrations" loading="lazy" decoding="async" width="2402" height="1709"></a>
+              <figcaption>Hangzhou masterplan and five intervention areas · Team 06, Panel 08.</figcaption>
+            </figure>
+            <ul>
+              <li><strong>Retrofit flood infrastructure.</strong> Combine ecological banks, bioswales and distributed stormwater storage.</li>
+              <li><strong>Connect cooling areas to daily routes.</strong> Link wetland parks and waterfront green space to inland neighbourhoods.</li>
+              <li><strong>Upgrade community services.</strong> Bring healthcare, education, transit and cooling facilities together around local centres.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Los Angeles</h3>
+            <figure class="plate">
+              <a href="assets/los-angeles-vision.webp" data-zoom><img src="assets/los-angeles-vision.webp" alt="Los Angeles masterplan map showing coastal corridors, refuge points and community service areas" loading="lazy" decoding="async" width="2402" height="1709"></a>
+              <figcaption>Los Angeles masterplan and five intervention areas · Team 06, Panel 09.</figcaption>
+            </figure>
+            <ul>
+              <li><strong>Maintain the Ballona Creek flood-control core.</strong> Prioritise inspection and upkeep of pumps, drainage and related facilities.</li>
+              <li><strong>Extend local emergency support.</strong> Add refuge points and clearer evacuation guidance in areas with weak coverage.</li>
+              <li><strong>Connect wetlands, shade and public services.</strong> Improve access between the coast and underserved neighbourhoods.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="source-note">Team booklet, pp. 5, 31, 36–37 and 42–43; vision boards 08–09. The plans outline proposed interventions.</p>
+        <details class="support" id="hangzhou-gaps">
+          <summary>Hangzhou · Combined systems and gaps map</summary>
+          <figure class="plate">
+            <a href="assets/hz-systems.webp" data-zoom><img src="assets/hz-systems.webp" alt="Hangzhou resilience, sustainability and equity layers overlaid on the population map with gaps circled" loading="lazy" decoding="async" width="1208" height="1027"></a>
+            <figcaption>Resilience, sustainability and equity overlay · Team booklet, p. 4.</figcaption>
+          </figure>
+        </details>
+      </section>
+
+      <section class="chapter" id="boards" data-chapter="Exhibition boards" aria-labelledby="boards-title">
+        <header class="section-heading">
+          <p class="eyebrow">Team 06</p>
+          <h2 id="boards-title">Exhibition boards</h2>
+          <p>Open any of the nine studio boards to inspect the original maps, legends and proposals.</p>
+        </header>
+        <div class="grid three board-grid">
+          <figure class="plate board">
+            <a href="assets/panel01.webp" data-zoom><img src="assets/panel01-thumb.webp" alt="Resilience exhibition board" loading="lazy" decoding="async" width="537" height="760"></a>
+            <figcaption><span>Panel 01 · System mapping</span><strong>Resilience</strong></figcaption>
+          </figure>
+          <figure class="plate board">
+            <a href="assets/panel02.webp" data-zoom><img src="assets/panel02-thumb.webp" alt="Sustainability exhibition board" loading="lazy" decoding="async" width="537" height="760"></a>
+            <figcaption><span>Panel 02 · System mapping</span><strong>Sustainability</strong></figcaption>
+          </figure>
+          <figure class="plate board">
+            <a href="assets/panel03.webp" data-zoom><img src="assets/panel03-thumb.webp" alt="Equity exhibition board" loading="lazy" decoding="async" width="537" height="760"></a>
+            <figcaption><span>Panel 03 · System mapping</span><strong>Equity</strong></figcaption>
+          </figure>
+          <figure class="plate board">
+            <a href="assets/panel04.webp" data-zoom><img src="assets/panel04-thumb.webp" alt="Hangzhou master map exhibition board" loading="lazy" decoding="async" width="537" height="760"></a>
+            <figcaption><span>Panel 04 · Baseline</span><strong>Hangzhou master map</strong></figcaption>
+          </figure>
+          <figure class="plate board">
+            <a href="assets/panel05.webp" data-zoom><img src="assets/panel05-thumb.webp" alt="Los Angeles master map exhibition board" loading="lazy" decoding="async" width="537" height="760"></a>
+            <figcaption><span>Panel 05 · Baseline</span><strong>Los Angeles master map</strong></figcaption>
+          </figure>
+          <figure class="plate board">
+            <a href="assets/panel06.webp" data-zoom><img src="assets/panel06-thumb.webp" alt="Hangzhou spatial analysis exhibition board" loading="lazy" decoding="async" width="537" height="760"></a>
+            <figcaption><span>Panel 06 · Diagnosis</span><strong>Hangzhou spatial analysis</strong></figcaption>
+          </figure>
+          <figure class="plate board">
+            <a href="assets/panel07.webp" data-zoom><img src="assets/panel07-thumb.webp" alt="Los Angeles spatial analysis exhibition board" loading="lazy" decoding="async" width="537" height="760"></a>
+            <figcaption><span>Panel 07 · Diagnosis</span><strong>Los Angeles spatial analysis</strong></figcaption>
+          </figure>
+          <figure class="plate board">
+            <a href="assets/panel08.webp" data-zoom><img src="assets/panel08-thumb.webp" alt="Hangzhou vision exhibition board" loading="lazy" decoding="async" width="537" height="760"></a>
+            <figcaption><span>Panel 08 · Proposal</span><strong>Hangzhou vision</strong></figcaption>
+          </figure>
+          <figure class="plate board">
+            <a href="assets/panel09.webp" data-zoom><img src="assets/panel09-thumb.webp" alt="Los Angeles vision exhibition board" loading="lazy" decoding="async" width="537" height="760"></a>
+            <figcaption><span>Panel 09 · Proposal</span><strong>Los Angeles vision</strong></figcaption>
+          </figure>
+        </div>
+
+        <div class="credits grid two">
+          <div><h3>Project credits</h3><p>ABEE4086 Urban Systems and Techniques · Team 06 · University of Nottingham Ningbo China · 2026</p><p>Team research and exhibition boards by Team 06. The comparative chapter <cite>The Illusion of Homogeneity</cite> and its figures are by Keqing Tantai.</p></div>
+          <div><h3>Source material</h3><p><cite>Waterfront Space Systems Analysis &amp; Evaluation</cite>, the Team 06 booklet; the individual comparative chapter; and nine final studio boards. Figure captions identify the relevant source and use the booklet’s printed page numbers.</p><p>Cover photographs are reproduced from the team booklet cover.</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><span>Keqing Tantai · Urban portfolio</span><a href="#top">Back to top</a><a href="../../index.html?v=20261201-waterfront#urban">Portfolio</a></div></footer>
+
+  <dialog class="lightbox" aria-labelledby="zoom-title">
+    <div class="zoom-toolbar"><h2 id="zoom-title">Figure viewer</h2><a class="full-image" target="_blank" rel="noopener">Open full image</a><form method="dialog"><button>Close</button></form></div>
+    <figure><img alt=""><figcaption></figcaption></figure>
+  </dialog>
+</body>
+</html>

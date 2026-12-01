@@ -12,6 +12,11 @@
   const COLX = [150, 710, 1270], CARD_W = 500, CARD_H = CARD_W * 381.9 / 571.7, ROW = 680;
   const CAT_X = { Urban: 150, Product: 150, Graphic: 150 };
   const PROJECTS = {
+    urban: [
+      { id: "future-village-lupu", title: "Future Village: Lupu", text: ["A research-led proposal for a coastal village,", "linking shrimp farming, local processing", "and public life in Lupu, Ningbo."] },
+      { id: "zhenhai-2050", title: "Zhenhai 2050", coverVersion: "night", text: ["A district plan for Ningbo’s industrial belt,", "connecting research, manufacturing and", "daily life along the Yongjiang River."] },
+      { id: "waterfront-systems", title: "Waterfront Systems", text: ["A GIS study of Hangzhou and Los Angeles,", "comparing flood protection, urban cooling", "and access to everyday services."] }
+    ],
     product: [
       { id: "pets-clock", title: "Pets Clock", text: ["A 24-hour wall clock told by shadows.", "A rotating light rakes a computed relief,", "casting a pixel cat for every two hours."] },
       { id: "moire-public-chair", title: "Moiré Public Chair", text: ["A pair of steel chairs whose gratings", "form an image that inverts with each step,", "inviting passers-by to pause and look."] },
@@ -32,7 +37,7 @@
     sec.dataset.h = n === 0 ? 700 : 1080 + (rows - 1) * ROW;
     st.insertAdjacentHTML("beforeend",
       `<h2 class="t cat" style="left:${CAT_X[sec.dataset.name]}px" data-s="0.10">${sec.dataset.name}</h2>`);
-    if (sec.id === "urban") {
+    if (sec.id === "urban" && n === 0) {
       st.insertAdjacentHTML("beforeend", `<p class="t urban-note" style="left:150px;top:590px" data-s="0.55">Urban projects are in preparation.</p>`);
     }
     const ph = (x, y, w, h, img, d) => st.insertAdjacentHTML("beforeend", `<div class="ph${img ? " img" : ""}" data-d="${d}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`);
@@ -42,7 +47,8 @@
       const p = (PROJECTS[sec.id] || [])[i];
       if (p) {
         // the grey block stays until the cover file exists
-        st.lastElementChild.innerHTML = `<img src="assets/covers/${p.id}.jpg" alt="" loading="lazy" onerror="this.remove()">`;
+        const coverVersion = p.coverVersion ? `?v=${p.coverVersion}` : "";
+        st.lastElementChild.innerHTML = `<img src="assets/covers/${p.id}.jpg${coverVersion}" alt="" loading="lazy" onerror="this.remove()">`;
         st.insertAdjacentHTML("beforeend", `<h3 class="t ctitle" style="left:${x}px;top:${738 + dy}px" data-s="${d + 0.1}">${p.title}</h3>`);
         const to = p.pdf ? `href="projects/${p.id}/${p.id}.pdf" target="_blank" rel="noopener"` : `href="projects/${p.id}/"`;
         st.insertAdjacentHTML("beforeend", `<a class="hit" ${to} aria-label="${p.title}" style="left:${x}px;top:${349 + dy}px;width:${CARD_W}px;height:540px"></a>`);
@@ -104,7 +110,14 @@
   // ---------------- per-sheet timelines (seconds from the moment the sheet comes into view)
   const PORTRAIT_DELAY = 1.35;
   const live = new Map();     // id -> state
+  const cover = document.getElementById("s1");
   let portraitT0 = null, portraitVisible = true;
+  let coverSettled = false;
+  function settleCover() {
+    if (coverSettled) return;
+    cover.classList.add("cover-settled");
+    coverSettled = true;
+  }
   function start(sec) {
     if (live.has(sec.id)) return;
     const st = { sec, t0: performance.now(), ...prepSection(sec), done: false, phs: [...sec.querySelectorAll(".ph")] };
@@ -114,7 +127,12 @@
     live.set(sec.id, st);
     for (const a of sec.querySelectorAll(".hit")) hoverDecode(a, () => st.done, a.previousElementSibling);   // the card is the link, its title sits just before it
     if (reduce) { textFrame(st.items, 1e9); st.phs.forEach(p => p.classList.add("on")); finishRule(sec); st.done = true;
-      if (sec.id === "s1" && Portrait.ready) { portraitT0 = performance.now() - 1e6; Portrait.draw(0, 0); } return; }
+      if (sec === cover) {
+        settleCover();
+        if (Portrait.ready) Portrait.draw(0, 0);
+      }
+      return;
+    }
     kick();
   }
   function finishRule(sec) { const r = sec.querySelector(".rule"); if (r) r.style.transform = "scaleX(1)"; }
@@ -134,7 +152,12 @@
     }
     if (portraitT0 !== null && portraitVisible) {
       const pt = (now - portraitT0) / 1000;
-      if (pt < Portrait.DUR) Portrait.draw(pt, null); else Portrait.draw(0, pt - Portrait.DUR);
+      if (pt < Portrait.DUR) {
+        Portrait.draw(pt, null);
+      } else {
+        settleCover();
+        Portrait.draw(0, pt - Portrait.DUR);
+      }
       more = true;
     }
     if (more) kick();
