@@ -100,6 +100,9 @@ p { line-height: 1.5; }
 .atlas-card figcaption { margin: 0; padding: 9px 12px 12px; }
 .atlas-card figcaption strong { display: block; font: 700 1.07rem/1.25 var(--serif); color: var(--ink); margin-bottom: 4px; }
 
+.exhibition-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 40px); }
+.exhibition-gallery img { max-height: none; }
+
 .endmatter { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; border-top: 1px solid var(--ink); padding: 22px 0 44px; }
 .endmatter h2 { font-size: 1.28rem; margin-bottom: 6px; }
 .endmatter p + p { margin-top: 6px; }
@@ -123,6 +126,7 @@ p { line-height: 1.5; }
 }
 @media (max-width: 760px) {
   .atlas-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .exhibition-gallery { grid-template-columns: 1fr; }
   .endmatter { grid-template-columns: 1fr; }
 }
 @media (max-width: 1149px) {

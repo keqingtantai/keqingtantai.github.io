@@ -4,7 +4,7 @@
   let S = 1;
 
   // ---------------- fixed navigation
-  const NAV = [["Product", "#product"], ["Graphic", "#graphic"], ["Urban", "#urban"], ["About", "#about"]];
+  const NAV = [["Product", "#product"], ["Urban", "#urban"], ["Graphic", "#graphic"], ["About", "#about"]];
   function navHTML(list = NAV) { return list.map(([t, h]) => `<a href="${h}">${t}</a>`).join('<span class="sep"> \\ </span>'); }
   document.getElementById("navBar").innerHTML = navHTML([["Home", "#s1"], ...NAV]);
 
@@ -13,6 +13,7 @@
   const CAT_X = { Urban: 150, Product: 150, Graphic: 150 };
   const PROJECTS = {
     urban: [
+      { id: "sustainable-retailscapes", title: "Sustainable Retailscapes", text: ["A study of 45,558 street shops in Zhengzhou,", "tracing how retail density and tenant mix relate", "to survival around four commercial complexes."] },
       { id: "future-village-lupu", title: "Future Village: Lupu", text: ["A research-led proposal for a coastal village,", "linking shrimp farming, local processing", "and public life in Lupu, Ningbo."] },
       { id: "zhenhai-2050", title: "Zhenhai 2050", coverVersion: "night", text: ["A district plan for Ningbo’s industrial belt,", "connecting research, manufacturing and", "daily life along the Yongjiang River."] },
       { id: "waterfront-systems", title: "Waterfront Systems", text: ["A GIS study of Hangzhou and Los Angeles,", "comparing flood protection, urban cooling", "and access to everyday services."] }
