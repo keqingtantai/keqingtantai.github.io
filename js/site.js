@@ -51,7 +51,10 @@
   for (const sec of document.querySelectorAll(".work")) {
     const st = sec.querySelector(".stage"), n = +sec.dataset.count, rows = Math.max(1, Math.ceil(n / 3));
     const baseHeight = sec.nextElementSibling?.matches(".work") ? 920 : 1080;
-    sec.dataset.h = n === 0 ? 700 : baseHeight + (rows - 1) * ROW;
+    // Remove leading whitespace between adjacent work sections without shifting the cards within each section.
+    const topTrim = sec.previousElementSibling?.matches(".work") ? 156 : 0;
+    sec.dataset.h = (n === 0 ? 700 : baseHeight + (rows - 1) * ROW) - topTrim;
+    if (topTrim) st.style.top = `calc(${-topTrim}px * var(--s))`;
     st.insertAdjacentHTML("beforeend",
       `<h2 class="cat"><span class="t" data-s="0.10">${sec.dataset.name}</span></h2>`);
     if (sec.id === "urban" && n === 0) {
