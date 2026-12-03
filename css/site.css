@@ -3,13 +3,14 @@
   --bg: #FFFFFF; --ink: #000000; --code: #8C8C8C; --ph-img: #CCCCCC; --ph-txt: #E6E6E6; --rule: #E6E6E6;
   --serif: "Times New Roman", Tinos, Times, "Liberation Serif", serif;
   --song: "Adobe Song Std", "Songti TC", "Noto Serif TC", "Source Han Serif TC", serif;
+  --bar-height: 38.4px;
   color-scheme: light;
 }
 /* Fixed light sheet, as designed. */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 html, body { margin: 0; background: var(--bg); }
-body { color: var(--ink); font-family: var(--serif); overflow-x: hidden;
+body { color: var(--ink); font-family: var(--serif); overflow-x: clip;
   padding-left: max(0px, env(safe-area-inset-left, 0px)); padding-right: max(0px, env(safe-area-inset-right, 0px)); }
 a { color: inherit; text-decoration: none; }
 
@@ -19,9 +20,7 @@ a { color: inherit; text-decoration: none; }
 .t span.c, #bar span.c { display: inline-block; }
 
 /* sheet 1 */
-.title { left: 62.1px; top: 247.8px; font: italic 700 230px/0 var(--serif); letter-spacing: -0.04em; z-index: 3;
-  transform-origin: left center; transition: transform .75s ease-in-out; }
-.cover-settled .title { transform: scale(.6); }
+.title { left: 62.1px; top: 247.8px; font: italic 700 230px/0 var(--serif); letter-spacing: -0.04em; z-index: 3; }
 .rule  { position: absolute; left: 82px; top: 295.4px; width: 746.5px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; z-index: 3; }
 .name  { left: 82.5px; top: 378.3px; font: 700 56px/0 var(--serif); z-index: 3; }
 .mail  { left: 435.4px; top: 378.3px; font: 400 30px/0 var(--serif); z-index: 3; }
@@ -30,19 +29,21 @@ a { color: inherit; text-decoration: none; }
 .portrait { position: absolute; z-index: 1; }
 .portrait canvas { display: block; width: 100%; height: 100%; }
 
-/* sheet 2 */
-.motto { left: 422px; top: 350px; font: italic 400 39px/0 var(--serif); }
-.zh    { left: 422px; top: 546.3px; font: 300 36px/0 var(--song); letter-spacing: 18px; }
-.nav   { font: italic 700 39px/0 var(--serif); letter-spacing: 0.1em; }
-.nav a { cursor: pointer; }
-.nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
-.nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
-.nav .sep { padding: 0 0.15em; }
-
 /* sheets 3–5 */
 .cat   { left: 150px; top: 307.2px; font: italic 700 200px/0 var(--serif); letter-spacing: -0.035em; }
 .cat { z-index: 2; }
-.work .cat { font-size: 100px; }
+.work .cat {
+  position: absolute;
+  inset: 252px 150px auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 32px;
+  margin: 0;
+  font-size: 64px;
+  line-height: 1;
+}
+.work .cat::before, .work .cat::after { content: ""; border-top: 1px solid var(--code); }
 .urban-note { font: italic 400 36px/0 var(--serif); color: var(--code); }
 #about { background: #000; color: #fff; }
 .about-title { left: 150px; }
@@ -60,11 +61,10 @@ a { color: inherit; text-decoration: none; }
 .site-footer a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 
 .ph    { position: absolute; background: var(--ph-txt); opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
-.ph.img { background: var(--ph-img); }
+.ph.img { background: var(--ph-img); overflow: hidden; }
 .ph.on { opacity: 1; transform: none; }
 .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
 #urban .ph img[src^="assets/covers/zhenhai-2050.jpg"] { object-fit: contain; background: #0b0c0f; }
-#urban .ph:has(img[src="assets/covers/sustainable-retailscapes.jpg"]) { overflow: hidden; }
 #urban .ph img[src="assets/covers/sustainable-retailscapes.jpg"] {
   width: 166.667%;
   height: auto;
@@ -75,14 +75,31 @@ a { color: inherit; text-decoration: none; }
 .hit   { position: absolute; z-index: 3; }
 .hit:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
 
-/* Fixed navigation across the portfolio. */
-#bar { position: fixed; left: 0; right: 0; top: 0; z-index: 20; height: calc(var(--s) * 64px); background: var(--bg);
-  border-bottom: 0.6px solid var(--rule); overflow: hidden;
-  padding-top: env(safe-area-inset-top, 0px); }
-#bar .inner { position: absolute; left: 0; top: 0; width: 1920px; height: 64px; transform-origin: 0 0; }
-#bar .nav { position: absolute; right: 150px; top: 41px; line-height: 0; white-space: nowrap; font-size: 24px; }
-#bar .brand { position: absolute; left: 150px; top: 41px; line-height: 0; white-space: nowrap; font: 700 24px/0 var(--serif); }
-#bar .brand:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
-.sec { scroll-margin-top: calc(var(--s) * 64px); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ph.img img { transition: scale .28s ease-out; }
+  .ph.img:has(+ .ctitle + .hit:is(:hover, :focus-visible)) img { scale: 1.05; }
+}
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .ph, .title { transition: none; } }
+/* The bar sticks once only the navigation-height portion is still visible. */
+#bar { --motto-height: calc(2 * var(--bar-height)); --bar-fade: 160ms;
+  position: sticky; top: calc(var(--s) * (var(--bar-height) - var(--motto-height))); z-index: 20;
+  height: calc(var(--s) * var(--motto-height) + env(safe-area-inset-top, 0px));
+  background: var(--ink); color: var(--bg); overflow: clip; }
+#bar .inner { position: absolute; left: 0; top: env(safe-area-inset-top, 0px); width: 1920px; height: var(--motto-height); transform-origin: 0 0; }
+#bar .bar-links { position: absolute; inset: auto 0 0; height: var(--bar-height);
+  display: flex; align-items: center; justify-content: space-between; padding-inline: 150px; }
+#bar .nav { display: flex; align-items: center; gap: 32px; font: 400 24px/1.15 var(--serif); white-space: nowrap; }
+#bar .brand { font: 700 24px/1.15 var(--serif); white-space: nowrap; }
+#bar .motto { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; font: italic 400 28px/1.15 var(--serif);
+  transform: translateY(var(--motto-shift, 0px)); }
+#bar :is(.motto, .bar-links) { transition: opacity var(--bar-fade) ease, visibility 0s; }
+#bar .motto, #bar.is-pinned .bar-links { opacity: 1; visibility: visible; transition-delay: var(--bar-fade); }
+#bar .bar-links, #bar.is-pinned .motto { opacity: 0; visibility: hidden; transition-delay: 0s, var(--bar-fade); }
+#bar .nav a:hover { text-decoration: underline; text-underline-offset: .15em; }
+#bar a:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+.sec:not(#s1) { scroll-margin-top: calc(var(--s) * var(--bar-height) + env(safe-area-inset-top, 0px)); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ph, #bar :is(.motto, .bar-links) { transition: none; }
+}

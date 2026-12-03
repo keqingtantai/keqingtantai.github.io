@@ -1,16 +1,30 @@
-// Layout scaling, text decode, fixed bar and hover. The portrait lives in portrait.js.
+// Layout scaling, text decode, sticky bar and hover. The portrait lives in portrait.js.
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let S = 1;
 
-  // ---------------- fixed navigation
-  const NAV = [["Product", "#product"], ["Urban", "#urban"], ["Graphic", "#graphic"], ["About", "#about"]];
-  function navHTML(list = NAV) { return list.map(([t, h]) => `<a href="${h}">${t}</a>`).join('<span class="sep"> \\ </span>'); }
-  document.getElementById("navBar").innerHTML = navHTML([["Home", "#s1"], ...NAV]);
+  // ---------------- sticky navigation
+  const cover = document.getElementById("s1");
+  const bar = document.getElementById("bar");
+  const barInner = bar.querySelector(".inner");
+  const barLinks = bar.querySelector(".bar-links");
+  const NAV = [["Home", "#s1"], ["Product", "#product"], ["Urban", "#urban"], ["Graphic", "#graphic"], ["About", "#about"]];
+  document.getElementById("navBar").innerHTML = NAV.map(([label, href]) => `<a href="${href}" aria-label="${label}">${label}</a>`).join("");
+
+  function updateBar() {
+    const coverBottom = cover.getBoundingClientRect().bottom;
+    const stickyTop = parseFloat(getComputedStyle(bar).top);
+    const clippedHeight = Math.max(0, -Math.max(coverBottom, stickyTop));
+    // Keep the motto centred in the part of the bar that is still on screen.
+    barInner.style.setProperty("--motto-shift", `${S ? clippedHeight / (2 * S) : 0}px`);
+    const pinned = coverBottom <= stickyTop + 0.75;
+    bar.classList.toggle("is-pinned", pinned);
+    barLinks.toggleAttribute("inert", !pinned);
+  }
+  addEventListener("scroll", updateBar, { passive: true });
 
   // ---------------- work sheets: big title and cards in rows of three (placeholders until a project fills them)
-  const COLX = [150, 710, 1270], CARD_W = 500, CARD_H = CARD_W * 381.9 / 571.7, ROW = 680;
-  const CAT_X = { Urban: 150, Product: 150, Graphic: 150 };
+  const COLX = [150, 710, 1270], CARD_W = 500, CARD_H = CARD_W * 381.9 / 571.7, ROW = 570;
   const PROJECTS = {
     urban: [
       { id: "sustainable-retailscapes", title: "Sustainable Retailscapes", text: ["A study of 45,558 street shops in Zhengzhou,", "tracing how retail density and tenant mix relate", "to survival around four commercial complexes."] },
@@ -22,7 +36,8 @@
       { id: "pets-clock", title: "Pets Clock", text: ["A 24-hour wall clock told by shadows.", "A rotating light rakes a computed relief,", "casting a pixel cat for every two hours."] },
       { id: "moire-public-chair", title: "Moiré Public Chair", text: ["A pair of steel chairs whose gratings", "form an image that inverts with each step,", "inviting passers-by to pause and look."] },
       { id: "walking-again", title: "Walking Again", text: ["A rollator rebuilt from one scrapped shared", "bike: its rear triangle turned into a spine,", "bolted so any local workshop can build it."] },
-      { id: "silver-ingot-soap", title: "Silver Ingot Soap", text: ["A Qing silver ingot from the Ningbo Bang", "Museum, translated into a daily soap:", "silicone-cast, wrapped like a banknote."] }
+      { id: "silver-ingot-soap", title: "Silver Ingot Soap", text: ["A Qing silver ingot from the Ningbo Bang", "Museum, translated into a daily soap:", "silicone-cast, wrapped like a banknote."] },
+      { id: "petal-folding-stool", title: "Copper Coin Folding Table", coverVersion: "lit", text: ["Four leaves open into a circular side table,", "then fold up into a treasure bowl", "that can also hold a floor light."] }
     ],
     graphic: [
       { id: "hunao-vi-manual", title: "Hunao VI Manual", pdf: true, text: ["Identity for Hunao: a wordmark built as a", "pinball table, with flippers for tone marks", "and a ball rolling through its looping U."] },
@@ -35,9 +50,10 @@
   };
   for (const sec of document.querySelectorAll(".work")) {
     const st = sec.querySelector(".stage"), n = +sec.dataset.count, rows = Math.max(1, Math.ceil(n / 3));
-    sec.dataset.h = n === 0 ? 700 : 1080 + (rows - 1) * ROW;
+    const baseHeight = sec.nextElementSibling?.matches(".work") ? 920 : 1080;
+    sec.dataset.h = n === 0 ? 700 : baseHeight + (rows - 1) * ROW;
     st.insertAdjacentHTML("beforeend",
-      `<h2 class="t cat" style="left:${CAT_X[sec.dataset.name]}px" data-s="0.10">${sec.dataset.name}</h2>`);
+      `<h2 class="cat"><span class="t" data-s="0.10">${sec.dataset.name}</span></h2>`);
     if (sec.id === "urban" && n === 0) {
       st.insertAdjacentHTML("beforeend", `<p class="t urban-note" style="left:150px;top:590px" data-s="0.55">Urban projects are in preparation.</p>`);
     }
@@ -111,14 +127,7 @@
   // ---------------- per-sheet timelines (seconds from the moment the sheet comes into view)
   const PORTRAIT_DELAY = 1.35;
   const live = new Map();     // id -> state
-  const cover = document.getElementById("s1");
   let portraitT0 = null, portraitVisible = true;
-  let coverSettled = false;
-  function settleCover() {
-    if (coverSettled) return;
-    cover.classList.add("cover-settled");
-    coverSettled = true;
-  }
   function start(sec) {
     if (live.has(sec.id)) return;
     const st = { sec, t0: performance.now(), ...prepSection(sec), done: false, phs: [...sec.querySelectorAll(".ph")] };
@@ -128,10 +137,7 @@
     live.set(sec.id, st);
     for (const a of sec.querySelectorAll(".hit")) hoverDecode(a, () => st.done, a.previousElementSibling);   // the card is the link, its title sits just before it
     if (reduce) { textFrame(st.items, 1e9); st.phs.forEach(p => p.classList.add("on")); finishRule(sec); st.done = true;
-      if (sec === cover) {
-        settleCover();
-        if (Portrait.ready) Portrait.draw(0, 0);
-      }
+      if (sec.id === "s1" && Portrait.ready) Portrait.draw(0, 0);
       return;
     }
     kick();
@@ -156,7 +162,6 @@
       if (pt < Portrait.DUR) {
         Portrait.draw(pt, null);
       } else {
-        settleCover();
         Portrait.draw(0, pt - Portrait.DUR);
       }
       more = true;
@@ -172,13 +177,14 @@
       const h = +sec.dataset.h; sec.style.height = h * S + "px";
       const st = sec.querySelector(".stage"); st.style.height = h + "px"; st.style.transform = `scale(${S})`;
     }
-    document.querySelector("#bar .inner").style.transform = `scale(${S})`;
+    barInner.style.transform = `scale(${S})`;
+    updateBar();
   }
   fit();
 
   // ---------------- put every text baseline exactly on its Illustrator y (CSS line boxes centre the glyphs instead)
   function alignBaselines() {
-    for (const el of document.querySelectorAll(".stage > .t, #bar .nav, #bar .brand")) {
+    for (const el of document.querySelectorAll(".stage > .t")) {
       const box = el.parentElement.getBoundingClientRect();
       const want = el.dataset.base ? +el.dataset.base : (el.dataset.base = parseFloat(getComputedStyle(el).top));
       const probe = document.createElement("span");
@@ -239,6 +245,7 @@
     // a link from a project page lands on its sheet: the browser's own jump ran before the sheets had their height
     const target = document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView({ behavior: "instant" });
+    updateBar();
     document.querySelectorAll(".sec").forEach(s => io.observe(s));
   });
 })();
