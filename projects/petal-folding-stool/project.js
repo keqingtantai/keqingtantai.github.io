@@ -54,48 +54,18 @@
     if (event.target === lightbox) lightbox.close();
   });
 
-  const video = document.getElementById("fold-video");
+  const motion = document.getElementById("fold-motion");
   const poses = [...document.querySelectorAll(".pose-buttons button")];
-  let bufferedVideo;
-  let poseRequest = 0;
-  function markPose(active) {
+  function selectView(active) {
+    motion.src = active.dataset.src;
     poses.forEach(pose => {
       const current = pose === active;
       pose.classList.toggle("selected", current);
       pose.setAttribute("aria-pressed", String(current));
     });
   }
-  poses.forEach(pose => pose.addEventListener("click", async () => {
-    const request = ++poseRequest;
-    const target = Number(pose.dataset.time);
-    video.pause();
-    // Buffer the short clip before direct pose jumps. Local static servers may ignore Range requests.
-    if (target > 0 && location.protocol !== "file:") {
-      bufferedVideo ??= fetch(video.src).then(response => {
-        if (!response.ok) throw new Error("Video could not be loaded");
-        return response.blob();
-      }).then(blob => {
-        video.src = URL.createObjectURL(blob);
-        return new Promise((resolve, reject) => {
-          video.addEventListener("loadedmetadata", resolve, { once: true });
-          video.addEventListener("error", reject, { once: true });
-        });
-      });
-      try { await bufferedVideo; }
-      catch {
-        bufferedVideo = undefined;
-        return;
-      }
-    }
-    if (request !== poseRequest) return;
-    video.currentTime = target;
-    markPose(pose);
-  }));
-  video.addEventListener("play", () => markPose(null));
-  video.addEventListener("seeked", () => {
-    if (!video.paused) return;
-    markPose(poses.find(pose => Math.abs(Number(pose.dataset.time) - video.currentTime) < 0.1));
-  });
+  poses.forEach(pose => pose.addEventListener("click", () => selectView(pose)));
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) selectView(poses[0]);
 })();
 
 (() => {

@@ -1,6 +1,8 @@
 /* Portfolio sheets use 1920-wide Illustrator units and scale to the window width. */
 :root {
-  --bg: #FFFFFF; --ink: #000000; --code: #8C8C8C; --ph-img: #CCCCCC; --ph-txt: #E6E6E6; --rule: #E6E6E6;
+  --bg: #FAF9F6; --ink: #000000; --code: #8C8C8C; --ph-img: #CCCCCC; --ph-txt: #E6E6E6; --rule: #E6E6E6;
+  --dark-paper: #090909;
+  --paper-grain: url("../assets/paper-grain.webp") 0 0 / 512px repeat;
   --serif: "Times New Roman", Tinos, Times, "Liberation Serif", serif;
   --song: "Adobe Song Std", "Songti TC", "Noto Serif TC", "Source Han Serif TC", serif;
   --bar-height: 38.4px;
@@ -10,7 +12,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 html, body { margin: 0; background: var(--bg); }
-body { color: var(--ink); font-family: var(--serif); overflow-x: clip;
+body { background: var(--paper-grain) var(--bg); color: var(--ink); font-family: var(--serif); overflow-x: clip;
   padding-left: max(0px, env(safe-area-inset-left, 0px)); padding-right: max(0px, env(safe-area-inset-right, 0px)); }
 a { color: inherit; text-decoration: none; }
 
@@ -45,13 +47,13 @@ a { color: inherit; text-decoration: none; }
 }
 .work .cat::before, .work .cat::after { content: ""; border-top: 1px solid var(--code); }
 .urban-note { font: italic 400 36px/0 var(--serif); color: var(--code); }
-#about { background: #000; color: #fff; }
+#about { background: var(--paper-grain) var(--dark-paper); color: #fff; }
 .about-title { left: 150px; }
 .about-intro { font: 400 31px/0 var(--serif); letter-spacing: -0.01em; }
 .about-label { font: 700 19px/0 var(--serif); letter-spacing: 0.12em; }
 .about-copy { font: 400 20px/0 var(--serif); }
 
-.site-footer { background: #000; color: #fff; padding-inline: 7.8125%; }
+.site-footer { background: var(--paper-grain) var(--dark-paper); color: #fff; padding-inline: 7.8125%; }
 .site-footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
   gap: 16px 32px; border-top: 1px solid #666; padding-block: clamp(20px, 2vw, 40px);
   font-size: clamp(15px, 1.25vw, 24px); }
@@ -64,6 +66,16 @@ a { color: inherit; text-decoration: none; }
 .ph.img { background: var(--ph-img); overflow: hidden; }
 .ph.on { opacity: 1; transform: none; }
 .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ph.img:has(img) { filter: url("#printed-thumbnail"); }
+.ph.img:has(img)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--paper-grain);
+  background-size: calc(512px / var(--s, 1));
+  opacity: .8;
+  pointer-events: none;
+}
 #urban .ph img[src^="assets/covers/zhenhai-2050.jpg"] { object-fit: contain; background: #0b0c0f; }
 #urban .ph img[src="assets/covers/sustainable-retailscapes.jpg"] {
   width: 166.667%;
@@ -84,7 +96,7 @@ a { color: inherit; text-decoration: none; }
 #bar { --motto-height: calc(2 * var(--bar-height)); --bar-fade: 160ms;
   position: sticky; top: calc(var(--s) * (var(--bar-height) - var(--motto-height))); z-index: 20;
   height: calc(var(--s) * var(--motto-height) + env(safe-area-inset-top, 0px));
-  background: var(--ink); color: var(--bg); overflow: clip; }
+  background: var(--paper-grain), var(--paper-grain), var(--dark-paper); color: var(--bg); overflow: clip; }
 #bar .inner { position: absolute; left: 0; top: env(safe-area-inset-top, 0px); width: 1920px; height: var(--motto-height); transform-origin: 0 0; }
 #bar .bar-links { position: absolute; inset: auto 0 0; height: var(--bar-height);
   display: flex; align-items: center; justify-content: space-between; padding-inline: 150px; }
@@ -98,6 +110,12 @@ a { color: inherit; text-decoration: none; }
 #bar .nav a:hover { text-decoration: underline; text-underline-offset: .15em; }
 #bar a:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
 .sec:not(#s1) { scroll-margin-top: calc(var(--s) * var(--bar-height) + env(safe-area-inset-top, 0px)); }
+
+.ink-definitions { position: absolute; }
+.stage > :is(.title, .name, .ctitle, .about-title) { line-height: 1; }
+:is(.title, .name, .ctitle, .about-title, .work .cat > .t, #bar .motto) {
+  filter: url("#printed-ink");
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
