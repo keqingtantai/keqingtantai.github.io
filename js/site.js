@@ -37,7 +37,8 @@
       { id: "moire-public-chair", title: "Moiré Public Chair", text: ["A pair of steel chairs whose gratings", "form an image that inverts with each step,", "inviting passers-by to pause and look."] },
       { id: "walking-again", title: "Walking Again", text: ["A rollator rebuilt from one scrapped shared", "bike: its rear triangle turned into a spine,", "bolted so any local workshop can build it."] },
       { id: "silver-ingot-soap", title: "Silver Ingot Soap", text: ["A Qing silver ingot from the Ningbo Bang", "Museum, translated into a daily soap:", "silicone-cast, wrapped like a banknote."] },
-      { id: "petal-folding-stool", title: "Copper Coin Folding Table", coverVersion: "lit", text: ["Four leaves open into a circular side table,", "then fold up into a treasure bowl", "that can also hold a floor light."] }
+      { id: "petal-folding-stool", title: "Copper Coin Folding Table", coverVersion: "lit", text: ["Four leaves open into a circular side table,", "then fold up into a treasure bowl", "that can also hold a floor light."] },
+      { id: "for-use", title: "For Use", text: ["Three glass vessels from 2018 explore", "what happens when the human body", "becomes part of an everyday object."] }
     ],
     graphic: [
       { id: "hunao-vi-manual", title: "Hunao VI Manual", pdf: true, text: ["Identity for Hunao: a wordmark built as a", "pinball table, with flippers for tone marks", "and a ball rolling through its looping U."] },
